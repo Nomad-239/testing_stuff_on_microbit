@@ -1,33 +1,27 @@
-input.onButtonPressed(Button.A, function () {
-    if (difference < 15) {
-        basic.showString("Winner")
-        goal = Math.randomRange(0, 360)
-    } else {
-        basic.showString("Try Again")
-        goal = Math.randomRange(0, 360)
-    }
-})
-let degrees = 0
-let difference = 0
-let goal = 0
-input.calibrateCompass()
-let img = images.createImage(`
-    . # . # .
-    . # . # .
-    . . . . .
-    # . . . #
-    . # # # .
-    `)
-img.showImage(0)
-goal = Math.randomRange(0, 360)
+let cap_voltage = 0
+let percentage = 0
 basic.forever(function () {
-    degrees = input.compassHeading()
-    difference = Math.abs(goal - degrees)
-    if (difference > 180) {
-        difference = Math.abs(360 - difference)
+    cap_voltage = pins.analogReadPin(AnalogPin.P0)
+    percentage = cap_voltage / 10
+    basic.showNumber(percentage)
+    if (percentage > 25 && percentage <= 50) {
+        pins.digitalWritePin(DigitalPin.P1, 1)
+    } else if (percentage > 50 && percentage <= 75) {
+        pins.digitalWritePin(DigitalPin.P1, 1)
+        pins.digitalWritePin(DigitalPin.P2, 1)
+    } else if (percentage > 75 && percentage <= 90) {
+        pins.digitalWritePin(DigitalPin.P1, 1)
+        pins.digitalWritePin(DigitalPin.P2, 1)
+        pins.digitalWritePin(DigitalPin.P8, 1)
+    } else if (percentage > 90) {
+        pins.digitalWritePin(DigitalPin.P1, 1)
+        pins.digitalWritePin(DigitalPin.P2, 1)
+        pins.digitalWritePin(DigitalPin.P8, 1)
+        pins.digitalWritePin(DigitalPin.P12, 1)
+    } else {
+        pins.digitalWritePin(DigitalPin.P1, 1)
+        pins.digitalWritePin(DigitalPin.P2, 1)
+        pins.digitalWritePin(DigitalPin.P8, 1)
+        pins.digitalWritePin(DigitalPin.P12, 1)
     }
-    pins.digitalWritePin(DigitalPin.P0, 1)
-    basic.pause(difference * 5)
-    pins.digitalWritePin(DigitalPin.P0, 0)
-    basic.pause(difference * 5)
 })
