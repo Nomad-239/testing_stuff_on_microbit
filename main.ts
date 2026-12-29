@@ -1,21 +1,15 @@
-let Light = 0
-basic.forever(function () {
-    Light = pins.analogReadPin(AnalogPin.P0)
-    if (Light > 200) {
-        basic.showLeds(`
-            # . # . #
-            . # # # .
-            # # # # #
-            . # # # .
-            # . # . #
-            `)
+let light_state = 0
+input.onPinPressed(TouchPin.P0, function () {
+    if (light_state == 0) {
+        light_state = 1
     } else {
-        basic.showLeds(`
-            # # # . .
-            . # # # .
-            . . # # .
-            . # # # .
-            # # # . .
-            `)
+        light_state = 0
+    }
+})
+basic.forever(function () {
+    if (light_state == 1) {
+        pins.analogWritePin(AnalogPin.P2, pins.analogReadPin(AnalogReadWritePin.P1))
+    } else {
+        pins.analogWritePin(AnalogPin.P2, 0)
     }
 })
