@@ -1,0 +1,13 @@
+<xml xmlns="https://developers.google.com/blockly/xml"><variables><variable id="RjM=}v0Nhz^1g}Zo|3M=">Light</variable></variables><block type="device_forever" id="*ZFtvPtFAv-w[0v2}5mS" x="0" y="0"><statement name="HANDLER"><block type="variables_set" id="{p3Xk+;2!]Y@8#OP/*mb"><field name="VAR" id="RjM=}v0Nhz^1g}Zo|3M=">Light</field><value name="VALUE"><shadow type="math_number" id="z#9xdHmwfI:fBGs*nazf"><field name="NUM">0</field></shadow><block type="device_get_analog_pin" id="3]=fXTW}l0a4{8{k.g`R"><value name="name"><shadow type="analog_read_write_pin_shadow" id="Nm0na?}Nz*:Gqv4[F~C5"><field name="pin">AnalogPin.P0</field></shadow></value></block></value><next><block type="controls_if" id="g6iCv~+XEISaZ`sxa.?:"><mutation else="1"></mutation><value name="IF0"><shadow type="logic_boolean" id="Gdpz7lvNraP{.o7lZ;?:"><field name="BOOL">TRUE</field></shadow><block type="logic_compare" id="GYA|7`~C[#FBeDCSg-oS"><field name="OP">GT</field><value name="A"><shadow type="math_number" id="pPxkIg6u{J0Ju;L*aSRI"><field name="NUM">0</field></shadow><block type="variables_get" id="iaB{i*+WY{KS.Mq)Kjms"><field name="VAR" id="RjM=}v0Nhz^1g}Zo|3M=">Light</field></block></value><value name="B"><shadow type="math_number" id="vpl^AMW).j$]eOFJKq|7"><field name="NUM">200</field></shadow></value></block></value><statement name="DO0"><block type="device_show_leds" id="+T`-`oN]V:LS(|4ZubnD"><field name="LEDS">`
+        # . # . # 
+        . # # # . 
+        # # # # # 
+        . # # # . 
+        # . # . #
+        `</field></block></statement><statement name="ELSE"><block type="device_show_leds" id="+@Ifp42LVf=-Vl#Ij}rQ"><field name="LEDS">`
+        # # # . . 
+        . # # # . 
+        . . # # . 
+        . # # # . 
+        # # # . .
+        `</field></block></statement></block></next></block></statement></block></xml>
