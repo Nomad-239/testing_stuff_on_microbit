@@ -1,15 +1,35 @@
-let light_state = 0
-input.onPinPressed(TouchPin.P0, function () {
-    if (light_state == 0) {
-        light_state = 1
+let goal=0
+let difference=0
+let img: Image=null
+let degrees=0
+input.onButtonPressed(Button.A, function (){
+    if(difference<15) {
+        basic.showString("Winner")
+        goal=Math.randomRange(0,360)
     } else {
-        light_state = 0
+        basic.showString("Try Again")
+        goal=Math.randomRange(0,360)
     }
 })
-basic.forever(function () {
-    if (light_state == 1) {
-        pins.analogWritePin(AnalogPin.P2, pins.analogReadPin(AnalogReadWritePin.P1))
-    } else {
-        pins.analogWritePin(AnalogPin.P2, 0)
+input.calibrateCompass()
+img=images.createImage(`
+    .#.#.
+    .#.#.
+    .....
+    #...#
+    .###.
+`)
+img.showImage(0)
+goal=Math.randomRange(0,360)
+basic.forever(function (){
+    degrees=input.compassHeading()
+    difference=Math.abs(goal-degrees)
+    if (difference > 180) {
+        difference=Math.abs(360-difference)
     }
+
+    pins.digitalWritePin(DigitalPin.P0, 1)
+    basic.pause(difference * 5)
+    pins.digitalWritePin(DigitalPin.P0, 0)
+    basic.pause(difference * 5)
 })
